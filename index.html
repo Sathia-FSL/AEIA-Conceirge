@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ARIA — Luxury Hotel + Flight Voice Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#02091c;--glass:rgba(255,255,255,.045);--border:rgba(255,255,255,.09);
+  --gold:#d4a843;--teal:#5eead4;--text:#eef2ff;--muted:rgba(238,242,255,.48);--muted2:rgba(238,242,255,.22);
+  --serif:'Cormorant Garamond',serif;--sans:'Outfit',sans-serif;--mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6}
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ao{position:absolute;border-radius:50%;filter:blur(90px)}
+.ao1{width:700px;height:700px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(109,40,217,.22),transparent 70%)}
+.ao2{width:550px;height:550px;top:28%;right:-220px;background:radial-gradient(circle,rgba(14,164,127,.18),transparent 70%)}
+.ao3{width:500px;height:500px;bottom:-160px;left:25%;background:radial-gradient(circle,rgba(212,168,67,.12),transparent 70%)}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:310px 1fr}
+.history-panel{height:100vh;padding:24px 20px;background:rgba(2,9,28,.55);border-right:1px solid var(--border);backdrop-filter:blur(18px);display:flex;flex-direction:column}
+.hp-brand{font-family:var(--serif);font-size:34px;letter-spacing:.34em;color:var(--gold);line-height:1}
+.hp-sub{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:8px 0 18px}
+.history-box{height:320px;overflow-y:auto;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:10px;background:rgba(255,255,255,.035)}
+.history-box::-webkit-scrollbar{width:7px}
+.history-box::-webkit-scrollbar-thumb{background:rgba(212,168,67,.45);border-radius:999px}
+.history-box::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:999px}
+.hitem{border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.04);padding:11px 12px;margin-bottom:10px}
+.hrole{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.hitem.agent .hrole{color:var(--teal)}
+.hmsg{font-size:13px;color:var(--text);line-height:1.45}
+.main{height:100vh;overflow-y:auto;padding:28px 20px 110px}
+.main::-webkit-scrollbar{width:7px}.main::-webkit-scrollbar-thumb{background:rgba(212,168,67,.45);border-radius:999px}.main::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+.content{max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hdr{width:100%;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.brand{font-family:var(--serif);font-size:38px;font-weight:600;letter-spacing:.2em;color:var(--gold);text-shadow:0 0 60px rgba(212,168,67,.22);line-height:1}
+.brand-sub{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.hdr-right{display:flex;gap:10px;align-items:center}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--glass);font-size:10px;font-family:var(--mono);letter-spacing:.14em;color:var(--muted);backdrop-filter:blur(14px)}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.reset-btn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:12px;padding:8px 16px;font-size:11px;cursor:pointer;letter-spacing:.05em}
+.reset-btn:hover{border-color:rgba(212,168,67,.45);color:var(--gold)}
+.orb-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;margin:12px 0 14px}
+.orb-outer{position:relative;width:172px;height:172px;cursor:pointer}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,168,67,.4);opacity:0;animation:ringPulse 3.6s ease-out infinite}
+.ring:nth-child(2){animation-delay:-1.2s}.ring:nth-child(3){animation-delay:-2.4s}
+@keyframes ringPulse{0%{transform:scale(.9);opacity:.5}100%{transform:scale(2.1);opacity:0}}
+.orb{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle at 38% 38%,rgba(212,168,67,.18),rgba(2,9,28,.95));border:1px solid rgba(212,168,67,.35);box-shadow:0 0 60px rgba(212,168,67,.22),inset 0 0 40px rgba(212,168,67,.07);display:flex;align-items:center;justify-content:center;transition:.35s}
+.orb svg{width:44px;height:44px;color:var(--gold)}
+.orb.listening{background:radial-gradient(circle at 38% 38%,rgba(14,164,127,.22),rgba(2,9,28,.95));border-color:rgba(14,164,127,.5);box-shadow:0 0 60px rgba(14,164,127,.28),inset 0 0 40px rgba(14,164,127,.07)}
+.orb.listening svg{color:var(--teal)}
+.live-tx{font-size:13px;color:var(--teal);font-family:var(--mono);letter-spacing:.05em;min-height:22px;text-align:center}
+.aria-box{font-family:var(--serif);font-size:24px;color:var(--text);line-height:1.55;min-height:84px;margin-top:10px;padding:22px 28px;background:var(--glass);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(12px);width:100%;max-width:700px}
+.aria-label{font-family:var(--sans);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:7px}
+.voice-badge{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--teal);font-family:var(--mono);letter-spacing:.1em;padding:6px 14px;border:1px solid rgba(94,234,212,.2);border-radius:999px;background:rgba(14,164,127,.08);margin-top:10px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
+.badge{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;padding:5px 12px;border:1px solid var(--muted2);border-radius:999px}
+.dyn{width:100%;display:flex;flex-direction:column;align-items:center}
+.hotels,.flights{display:flex;gap:18px;width:100%;overflow-x:auto;padding:24px 0 110px;margin-top:8px}
+.hotels::-webkit-scrollbar,.flights::-webkit-scrollbar{height:7px}.hotels::-webkit-scrollbar-thumb,.flights::-webkit-scrollbar-thumb{background:rgba(212,168,67,.45);border-radius:999px}.hotels::-webkit-scrollbar-track,.flights::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+.hcard{min-width:310px;background:var(--glass);border:1px solid var(--border);border-radius:22px;overflow:hidden;cursor:pointer;transition:.3s;position:relative}
+.hcard:hover{border-color:rgba(212,168,67,.4);box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 35px rgba(212,168,67,.14);transform:translateY(-5px)}
+.hcard-img{height:170px;background:linear-gradient(135deg,rgba(109,40,217,.25),rgba(14,164,127,.2));position:relative;overflow:hidden}
+.hcard-img img{width:100%;height:100%;object-fit:cover}
+.hcard-badge{position:absolute;top:10px;left:10px;background:rgba(2,9,28,.8);border:1px solid rgba(212,168,67,.45);border-radius:7px;padding:3px 9px;font-size:9px;font-family:var(--mono);letter-spacing:.12em;color:var(--gold);backdrop-filter:blur(8px)}
+.hcard-body{padding:15px}
+.hcard-name{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.hcard-addr{font-size:11px;color:var(--muted);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard-price{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold);line-height:1;margin-top:10px}
+.hcard-note{font-size:11px;color:var(--muted);margin-top:6px}
+.summary,.confirmed{width:100%;max-width:540px;margin:22px auto;background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:26px;backdrop-filter:blur(14px);text-align:left}
+.confirmed{text-align:center;border-color:rgba(14,164,127,.4)}
+.ref{font-family:var(--mono);font-size:12px;color:var(--gold);background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.3);border-radius:8px;padding:8px 18px;display:inline-block;margin:14px 0;letter-spacing:.16em}
+.input-bar{position:fixed;bottom:0;left:310px;right:0;background:rgba(2,9,28,.92);border-top:1px solid var(--border);padding:12px 20px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(20px);z-index:100}
+.txt-in{flex:1;background:var(--glass);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:13px 16px;font-size:14px;outline:none;max-width:760px;margin:0 auto}
+.mic-btn,.send-btn{width:48px;height:48px;border-radius:12px;border:1px solid rgba(212,168,67,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mic-btn{background:rgba(14,164,127,.12);color:var(--teal)}
+.send-btn{border:none;background:linear-gradient(135deg,var(--gold),#c8922a);color:#02091c;font-size:18px;font-weight:700}
+@media(max-width:760px){.app{display:block}.history-panel{height:230px;border-right:none;border-bottom:1px solid var(--border)}.history-box{height:145px}.main{height:calc(100vh - 230px);padding:22px 16px 100px}.input-bar{left:0}.brand{font-size:30px}.brand-sub{letter-spacing:.18em}.aria-box{font-size:20px}.orb-outer{width:140px;height:140px}.hcard{min-width:270px}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="ao ao1"></div><div class="ao ao2"></div><div class="ao ao3"></div></div>
+<canvas id="stars"></canvas>
+<div class="app">
+  <aside class="history-panel">
+    <div class="hp-brand">ARIA</div>
+    <div class="hp-sub">Conversation History</div>
+    <div class="history-box" id="history"></div>
+  </aside>
+  <main class="main">
+    <div class="content">
+      <header class="hdr">
+        <div><div class="brand">ARIA</div><div class="brand-sub">Luxury Hotel + Flight Voice Concierge</div></div>
+        <div class="hdr-right"><button class="reset-btn" onclick="resetSession()">↺ New Session</button><div class="pill"><span class="pdot"></span><span id="ptext">Ready</span></div></div>
+      </header>
+      <div class="orb-wrap">
+        <div class="orb-outer" onclick="toggleContinuous()" title="Voice is continuous; click only if browser blocks mic">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="orb" id="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+        </div>
+        <div class="live-tx" id="liveTx">Voice starts automatically after greeting</div>
+      </div>
+      <div class="aria-box"><div class="aria-label">AieA Concierge</div><span id="ariaText">Hey, I am AieA Concierge. Which language do you prefer — English US, English UK, Tamil, Telugu, Malayalam, or Hindi?</span></div>
+      <div class="badges"><span class="badge">Auto Listen</span><span class="badge">One Question At A Time</span><span class="badge">Budget Filter</span><span class="badge">Mobile Ready</span></div>
+      <div class="voice-badge">TTS: English Deepgram Aura · Indian languages Google TTS · Louder voice</div>
+      <div class="dyn" id="dyn"></div>
+    </div>
+  </main>
+</div>
+<div class="input-bar">
+  <input class="txt-in" id="txtIn" placeholder="Type here anytime…" onkeydown="if(event.key==='Enter')sendTyped()"/>
+  <button class="mic-btn" onclick="toggleContinuous()">🎙</button>
+  <button class="send-btn" onclick="sendTyped()">→</button>
+</div>
+
+<script>
+(()=>{const cv=document.getElementById('stars'),cx=cv.getContext('2d');let stars=[];function resize(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*.9+.2,a:Math.random()*.45+.08}))}function draw(){cx.clearRect(0,0,cv.width,cv.height);stars.forEach(s=>{s.a+=(Math.random()-.5)*.018;s.a=Math.max(.04,Math.min(.65,s.a));cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`rgba(220,230,255,${s.a})`;cx.fill()});requestAnimationFrame(draw)}resize();addEventListener('resize',resize);draw()})();
+
+const sid=crypto.randomUUID();
+let recognition=null,isListening=false,isSpeaking=false,isProcessing=false,currentLang="en-US",currentSttLang="en-US",currentAppLang="english",shouldListen=true,intentionalStop=false,autoListenTimer=null,noSpeechCount=0,audioObj=null;
+
+const ariaText=document.getElementById("ariaText"),liveTx=document.getElementById("liveTx"),statusText=document.getElementById("ptext"),hist=document.getElementById("history"),dyn=document.getElementById("dyn"),orb=document.getElementById("orb");
+
+function setStatus(t){statusText.textContent=t}
+function escapeHtml(s){return(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]))}
+function addHistory(role,msg){const el=document.createElement("div");el.className="hitem "+(role==="Agent"?"agent":"");el.innerHTML=`<div class="hrole">${role}</div><div class="hmsg">${escapeHtml(msg)}</div>`;hist.appendChild(el);hist.scrollTop=hist.scrollHeight}
+function clearAutoListen(){if(autoListenTimer){clearTimeout(autoListenTimer);autoListenTimer=null}}
+function scheduleListen(delay=700){clearAutoListen();autoListenTimer=setTimeout(()=>startListeningOnce(),delay)}
+function stopRecognition(){clearAutoListen();if(recognition&&isListening){try{intentionalStop=true;recognition.stop();setTimeout(()=>{intentionalStop=false},800)}catch(e){intentionalStop=false}}isListening=false;orb.classList.remove("listening")}
+
+async function speak(text,langCode,appLang){
+  stopRecognition();
+  if(audioObj){try{audioObj.pause();audioObj.src=""}catch(e){}}
+  try{speechSynthesis.cancel()}catch(e){}
+  isSpeaking=true;setStatus("Speaking");liveTx.textContent="Speaking...";
+  const lang=appLang||currentAppLang||"english",lc=langCode||currentLang||"en-US";
+  try{
+    const res=await fetch("/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,lang,lang_code:lc})});
+    if(!res.ok){let msg="TTS failed";try{const j=await res.json();msg=j.message||j.error||msg}catch(e){}throw new Error(msg)}
+    const blob=await res.blob(),url=URL.createObjectURL(blob);
+    audioObj=new Audio(url);audioObj.volume=1.0;
+    await new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};audioObj.onended=finish;audioObj.onerror=finish;audioObj.play().catch(()=>{liveTx.textContent="Browser blocked autoplay. Click the mic once to continue.";finish()});setTimeout(finish,25000)});
+    URL.revokeObjectURL(url);
+  }catch(e){liveTx.textContent="Voice error: "+e.message}
+  isSpeaking=false;if(shouldListen){scheduleListen(600)}
+}
+
+function setupRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){liveTx.textContent="Voice recognition not supported. Please type below.";setStatus("Text only");return false}
+  recognition=new SR();recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.lang=currentSttLang||currentLang||"en-US";
+  recognition.onstart=()=>{isListening=true;orb.classList.add("listening");setStatus("Listening");liveTx.textContent="Listening... speak now"};
+  recognition.onresult=e=>{noSpeechCount=0;const text=e.results[0][0].transcript;liveTx.textContent="Heard: "+text;stopRecognition();sendMessage(text)};
+  recognition.onerror=e=>{
+    isListening=false;orb.classList.remove("listening");
+    if(e.error==="aborted"||intentionalStop)return;
+    if(e.error==="no-speech"){noSpeechCount+=1;if(noSpeechCount<=2&&shouldListen&&!isSpeaking&&!isProcessing){liveTx.textContent="Listening...";scheduleListen(1000)}else{setStatus("Ready");liveTx.textContent="No voice detected. Speak louder, click mic, or type below."}return}
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){setStatus("Mic blocked");liveTx.textContent="Allow microphone permission in Chrome, then click mic once.";return}
+    setStatus("Ready");liveTx.textContent="Mic issue: "+e.error+". Click mic or type below.";
+  };
+  recognition.onend=()=>{isListening=false;orb.classList.remove("listening");if(intentionalStop||isSpeaking||isProcessing)return};
+  return true;
+}
+async function startListeningOnce(){clearAutoListen();if(isSpeaking||isProcessing||isListening||!shouldListen)return;if(!recognition&&!setupRecognition())return;recognition.lang=currentSttLang||currentLang||"en-US";try{recognition.start()}catch(e){setStatus("Ready");liveTx.textContent="Mic already active. Speak now or type below."}}
+function toggleContinuous(){noSpeechCount=0;shouldListen=true;startListeningOnce()}
+function sendTyped(){const inp=document.getElementById("txtIn");const text=inp.value.trim();if(!text)return;inp.value="";sendMessage(text)}
+
+async function sendMessage(text){
+  if(isProcessing)return;isProcessing=true;shouldListen=false;stopRecognition();addHistory("User",text);liveTx.textContent="Processing: "+text;setStatus("Processing");
+  try{
+    const res=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid,text})});
+    const data=await res.json();
+    if(data.lang_code)currentLang=data.lang_code;if(data.stt_code)currentSttLang=data.stt_code;else currentSttLang=currentLang;if(data.lang)currentAppLang=data.lang;
+    shouldListen=data.auto_listen!==false;ariaText.textContent=data.reply;addHistory("Agent",data.reply);renderDynamic(data);
+    isProcessing=false;
+    await speak(data.reply,data.lang_code||currentLang,data.lang||currentAppLang);
+    setStatus(shouldListen?"Listening":"Completed");liveTx.textContent=shouldListen?"Listening... speak after the beep":"Completed. Click New Session to start again.";
+  }catch(e){isProcessing=false;ariaText.textContent="Something went wrong. Please try again.";liveTx.textContent="Error: "+e.message;shouldListen=true}
+}
+function renderDynamic(data){if(data.hotels)renderHotels(data.hotels);else if(data.flights)renderFlights(data.flights);else if(data.summary)renderSummary(data.summary);else if(data.booking)renderBooking(data.booking)}
+function renderHotels(hotels){dyn.innerHTML=`<div class="hotels">`+hotels.map(h=>`<div class="hcard" onclick="sendMessage('Option ${h.option}')"><div class="hcard-img"><img src="${h.image}"/><div class="hcard-badge">Option ${h.option}</div></div><div class="hcard-body"><div class="hcard-name">${h.name}</div><div class="hcard-addr">📍 ${h.area}, ${h.city}</div><div class="hcard-price">₹${h.price_per_night.toLocaleString("en-IN")}</div><div class="hcard-note">Per night / room · Total ₹${h.total.toLocaleString("en-IN")} · ${h.note}</div></div></div>`).join("")+`</div>`}
+function renderFlights(flights){dyn.innerHTML=`<div class="flights">`+flights.map(f=>`<div class="hcard" onclick="sendMessage('Option ${f.option}')"><div class="hcard-body"><div class="hcard-badge" style="position:static;display:inline-block;margin-bottom:10px">Option ${f.option}</div><div class="hcard-name">${f.airline}</div><div class="hcard-addr">✈️ ${f.origin} → ${f.destination}</div><div class="hcard-price">₹${f.price.toLocaleString("en-IN")}</div><div class="hcard-note">Duration ${f.duration} · ${f.note}</div></div></div>`).join("")+`</div>`}
+function renderSummary(s){dyn.innerHTML=`<div class="summary"><h2>Final Summary</h2>${s.hotel?`<p><b>Hotel:</b> ${s.hotel.name}, ${s.hotel.area}, ${s.hotel.city} — ₹${s.hotel.price_per_night.toLocaleString("en-IN")} / night / room</p>`:""}${s.flight?`<p><b>Flight:</b> ${s.flight.airline}, ${s.flight.origin} → ${s.flight.destination} — ₹${s.flight.price.toLocaleString("en-IN")}</p>`:""}<p><b>Guest:</b> ${(s.guest&&s.guest.name)||""}</p><p>Say <b>Yes</b> to confirm.</p></div>`}
+function renderBooking(b){dyn.innerHTML=`<div class="confirmed"><h1>Booking Completed</h1><div class="ref">${b.reference}</div><p>${b.real?"Real Duffel booking created.":"Demo booking. No real Duffel order was created."}</p></div>`}
+async function resetSession(){stopRecognition();shouldListen=false;hist.innerHTML="";dyn.innerHTML="";const res=await fetch("/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid})});const data=await res.json();currentLang=data.lang_code||"en-US";currentSttLang=data.stt_code||currentLang;currentAppLang=data.lang||"english";ariaText.textContent=data.reply;addHistory("Agent",data.reply);shouldListen=data.auto_listen!==false;await speak(data.reply,currentLang,currentAppLang)}
+window.onload=async()=>{setupRecognition();addHistory("Agent",ariaText.textContent);shouldListen=true;await speak(ariaText.textContent,"en-US","english")};
+</script>
+
+</body>
+</html>
